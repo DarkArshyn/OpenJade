@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Native engine guide](engine/README.md) · [Research observations](docs/observations/)
 
-**Documentation snapshot: 2026-11-26**
+**Documentation snapshot: 2026-11-29**
 
 This document describes the current development workflows and points to dated evidence. It's not a compatibility guarantee. Original game inputs remain read-only.
 
@@ -194,7 +194,9 @@ Exporters commonly require **previously generated research reports**. They do no
 
 ### Local game-directory naming
 
-The current game directory naming convention is `game/TSoT-GOG`. This is an example of a local input path, not a bundled dependency.
+The current reference data is extracted with innoextract into `game/TSoT-GOG`, not conventionally installed. The directory includes `prince.bf`, `POPData.BF`, executables, Sound/Video and extracted support files. This is a local read-only input path, not a bundled dependency or proof of a runnable installation. Do not assume registry entries or write profiles/caches into these original inputs. Native probes use a separate prepared research copy.
+
+Future native loading must accept a configurable data root. See the [loading boundary](docs/decisions/0002-runtime-direction.md#environment-and-loading-boundary).
 
 The following naming convention is proposed for additional GOG game installations:
 
@@ -216,14 +218,16 @@ These names are provisional and may change as the project evolves.
 
 ## Roadmap and milestones
 
+The canonical [architecture direction and roadmap](docs/decisions/0002-runtime-direction.md) defines priorities, phase prerequisites, risks and acceptance gates. Its proposed data model and migration are not implemented architecture. The table below is the current workstream index, not a second phase plan.
+
 | Workstream | Current evidence / implementation | Next validation boundary |
 | --- | --- | --- |
 | Resource foundations | BF/BIG, POP-LZO and selected formats implemented for tested inputs | Additional versions/layouts with bounded fixtures and byte-level checks |
 | Native menu | Native Rust UI, profiles/options persistence and Camera02 playback | Compare missing behaviors and integrate only systems that exist |
 | Menu rendering | Selected scene geometry/materials, transparency, textures, fog, blur and additive composition | Native lighting and whole-frame rendering fidelity |
 | Dynamic menu effects | Selected cloth/vegetation, particles, animated fixtures and cursor glow | Native timing, activation, RNG and full-frame comparison |
-| Prince actor diagnostics | Source-resource geometry and sampled Rust skeletal animation/skinning | Secondary controllers, dynamic actor lighting and broader actor runtime |
-| Core game systems | Not playable; no general gameplay runtime | Investigate scene/object logic, collision, player control, audio and game loading |
+| Prince actor diagnostics | Prepared skeletal/equipment/idle preview; native locomotion and collision research | [Understanding / implementation / validation matrix](docs/decisions/0002-runtime-direction.md#prince-research-boundary); property-table provenance and contact response coverage |
+| Core game systems | Not playable; no general gameplay runtime or native archive loader | Progress from bounded source-backed control to a menu loaded from original data, then a first playable area |
 | Other games | Objectives only | Independent version/resource/runtime research for each title |
 | Cross-platform | Initial Windows/Linux/macOS Rust validation in recorded configurations; common PowerShell 7.6 LTS research workflows validated on all three platforms | Repeat validation on new versions, hardware and drivers; extend coverage of remaining preparation and research workflows |
 
@@ -759,11 +763,14 @@ See [Menu resource-preparation validation](#menu-resource-preparation-validation
 | Scene effects | [Palms](docs/observations/2026-11-01-palm-runtime.md), [rain](docs/observations/2026-11-03-vulkan-menu-rain.md), [fog/cursor](docs/observations/2026-11-08-vulkan-fog-cursor.md), [fixtures](docs/observations/2026-11-10-vulkan-fixtures.md) |
 | Postprocessing | [Blur](docs/observations/2026-11-03-vulkan-menu-blur.md), [additive](docs/observations/2026-11-03-vulkan-menu-additive.md) |
 | Prince actor | [Material-pack selection](docs/observations/2026-11-22-sword-material-selection.md), [Native sword mipmaps](docs/observations/2026-11-22-sword-mips.md), [Sword reflection and Vulkan validation](docs/observations/2026-11-17-sword-vulkan.md), [Sheath and balcony integration](docs/observations/2026-11-15-prince-sheath-balcony.md), [Resource preview](docs/observations/2026-11-13-prince-resource-preview.md), [skeletal animation](docs/observations/2026-11-14-prince-skeletal-animation.md), [actor light terms](docs/observations/2026-11-12-actor-light-terms.md) |
+| Prince locomotion and collisions | [Current research boundary and next measurement](docs/decisions/0002-runtime-direction.md#prince-research-boundary), [initial mask caller](docs/observations/2026-11-29-prince-mask-caller.md) |
 | Design decisions and prior work | [Architecture decisions](docs/decisions/), [External research provenance](references/) |
 
 Detailed historical test counts, hashes, byte offsets, resource IDs, fixture requirements and unresolved hypotheses remain in their **dated source observations**. This guide intentionally does not duplicate a chronological research log.
 
 ## Contributing and documenting research
+
+The [enduring architectural principles](docs/decisions/0002-runtime-direction.md#priorities-and-enduring-principles) guide future changes. Proposed module/crate boundaries require a separate implementation review; the roadmap does not authorize a refactor.
 
 - Keep original inputs read-only; never commit game binaries, extracted copyrighted resources, personal captures or generated bundles.
 - Document source edition, resource ID, hash, command, expected output, comparison method and test environment where applicable.

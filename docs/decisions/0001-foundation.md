@@ -2,6 +2,8 @@
 
 Date: 2026-10-09. Source: project owner's instructions in this conversation.
 
+Historical decision: the initial PowerShell 5.1/Windows-only environment and deferred runtime choice below are superseded by the current PowerShell 7.6 LTS workflows and Rust/ash/Vulkan implementation. The scope statements describe 2026-10-09, not today's project. See the [developer guide](../../README-dev.md) and [current direction](0002-runtime-direction.md).
+
 - Use Windows and Windows PowerShell 5.1 for the initial research tools.
 - Preserve the game in `game/TSoT-GOG` as read-only input.
 - Keep the published tools and tests self-contained. Do not include Ubisoft

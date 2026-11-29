@@ -18,7 +18,7 @@ The project emphasizes documented reverse engineering, independently implemented
 
 Windows remains the primary development platform. The native Rust/Vulkan engine has undergone initial validation on Linux and macOS, and the project's PowerShell 7.6 LTS research tools and selected Python workflows have been validated on Windows, Linux and macOS. Broader cross-platform engine support remains experimental.
 
-Game resources must come from the user's own local installation and are not distributed here.
+Game resources must come from the user's own legally obtained game files and are not distributed here. A conventional installation is not required for offline resource research.
 
 > [!NOTE]
 > Generative AI assists with research and implementation under human supervision.
@@ -136,30 +136,17 @@ This approach is intended to facilitate future research and compatibility work a
 
 ## Roadmap
 
-Development is organized around progressive milestones rather than fixed release dates.
+Development follows evidence-driven milestones, without release dates or completion percentages. Prince animation and collision research remain the immediate priority.
 
-### Phase 1 - Sands of Time foundation (current)
+1. **Consolidate the menu and Prince research:** preserve working previews, establish collision behavior and validate scene fidelity.
+2. **Strengthen resource and runtime foundations:** clarify data ownership and introduce native loading incrementally, alongside continued research.
+3. **Run the menu directly from original data:** remove mandatory Jade resource conversion while keeping research tools available.
+4. **Reconstruct a first playable area, then expand Sands of Time:** validate movement, interactions, progression, audio, cinematics and saves.
+5. **Extend to other Jade games:** establish each title's format and behavior differences before claiming compatibility.
 
-1. Improve scene fidelity: lighting, fog, filtering and transparency ordering.
-2. Connect remaining menu settings to implemented game systems and refine interface fidelity.
-3. Extend animation and scene/object systems beyond the baked camera transition.
-4. Investigate collision, player control, cutscenes, audio and gameplay incrementally.
+These milestones can overlap. The current viewer still requires prepared packages; native archive loading and a general gameplay runtime are future work.
 
-### Phase 2 - Core engine development (planned)
-
-1. Expand reusable engine systems beyond the initial menu prototype.
-2. Investigate scene management, object behavior and gameplay interactions.
-3. Progress toward a functional implementation of Prince of Persia: The Sands of Time.
-4. Continue investigating differences between original engine behavior and the independent implementation.
-
-### Phase 3 - Extended game compatibility (long-term)
-
-1. Investigate engine and resource differences across the Prince of Persia trilogy.
-2. Explore support for Prince of Persia: Warrior Within and The Two Thrones.
-3. Research Beyond Good & Evil and identify its game-specific requirements.
-4. Extend the engine architecture where necessary to accommodate additional titles.
-
-Future compatibility priorities may evolve based on research findings, technical feasibility and available contributions.
+See the [architecture direction and acceptance gates](docs/decisions/0002-runtime-direction.md) for the current architecture, proposed migration, validation criteria and decisions still open.
 
 ## Cross-platform support
 
@@ -267,7 +254,7 @@ OpenJade is an independent research and open-source reverse-engineering project.
 
 All trademarks and product names belong to their respective owners. Prince of Persia, Beyond Good & Evil, the Jade Engine, and all associated trademarks and game assets remain the property of their respective rights holders.
 
-No original game data, copyrighted assets or proprietary engine source code are distributed with this repository. Users must provide resources from their own legally obtained game installations.
+No original game data, copyrighted assets or proprietary engine source code are distributed with this repository. Users must provide their own legally obtained game resources.
 
 OpenJade is licensed under the GNU General Public License v3.0 or later
 (GPL-3.0-or-later). See [LICENSE](LICENSE) for details.

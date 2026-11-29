@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Developer guide](../README-dev.md) · [Research observations](../docs/observations/)
 
-**Documentation snapshot: 2026-11-26**
+**Documentation snapshot: 2026-11-29**
 
 The `engine/` directory contains OpenJade's experimental native engine implementation, developed in **Rust** with **Vulkan** rendering through `ash`.
 
@@ -310,16 +310,16 @@ See [Prince skeletal animation research](../docs/observations/2026-11-14-prince-
 
 ## Workspace architecture
 
-The Rust workspace separates resource loading, rendering abstractions, the Vulkan backend and viewer-level behavior.
+The Rust workspace has four crates. Their current boundaries are pragmatic prototype boundaries, not the final runtime architecture. See the [code-grounded review and proposed migration](../docs/decisions/0002-runtime-direction.md#current-architecture-and-concrete-pressure-points).
 
 | Crate | Responsibility |
 | --- | --- |
-| `jade-assets` | Bounded loading and validation of local OpenJade resource packages |
-| `jade-render` | Backend-independent rendering data and diagnostic structures |
-| `jade-render-vulkan` | Vulkan device management, GPU resources, pipelines, presentation and rendering |
+| `jade-assets` | Package loading/validation plus actor/effect evaluation, mutable diagnostic state and native UI logic |
+| `jade-render` | Backend-independent adapter/probe diagnostics; not yet a general rendering contract |
+| `jade-render-vulkan` | Vulkan resources, pipelines and presentation; also schedules selected actor/effect updates in the current prototype |
 | `jade-viewer` | Window/event handling, input, native menu, diagnostics and viewer state |
 
-These boundaries describe the current implementation and may evolve as the engine gains additional functionality.
+The proposed separation of resource definitions, live instances, simulation and GPU data is documented in the [future data model](../docs/decisions/0002-runtime-direction.md#proposed-internal-data-model). No new crate layout or native archive loader is implemented by that proposal. Preserve the prepared-package path during incremental migration.
 
 ### Design principles
 
@@ -625,6 +625,6 @@ The implementation and its limitations will evolve as further original-engine be
 - [External research references](../references/) — documented prior work and provenance.
 - [Project overview](../README.md) — objectives, compatibility roadmap and legal disclaimer.
 
-Original game files remain outside version control and must be supplied from a legally obtained installation.
+Original game files remain outside version control and must be legally obtained. The reference GOG tree is extracted with innoextract, not conventionally installed; see the [data-root boundary](../docs/decisions/0002-runtime-direction.md#environment-and-loading-boundary).
 
 OpenJade doesn't distribute proprietary game assets or original engine source code.
