@@ -392,6 +392,8 @@ See the [engine guide](engine/README.md#viewer-command-line-options) and the lin
 
 ## Actor diagnostics
 
+The next playable milestone is bounded keyboard/mouse control on the balcony. The [controls text investigation](docs/observations/2026-11-24-prince-controls-text.md) identifies action-name evidence in `pop4pclocal.dat`, its limits, and the required native locomotion/collision measurements. Movement, language switching and level loading are not implemented by this research. The [first native movement capture](docs/observations/2026-11-24-prince-forward-capture.md) separates turning and translation, resolves seven animation-table entries and identifies actor-root channels; physical input timing and two locomotion encodings remain unresolved. [Transition selection](docs/observations/2026-11-24-prince-transition-selection.md) now links request 4 to intermediate action 16 in original resources. The rejected clips are narrowed to their final non-transform tracks; direct root-curve displacement does not yet match the capture.
+
 These are **experimental validation previews**, not playable characters or general-purpose runtime actor loading. The Prince diagnostic evaluates 62 body bones and 35 body transform channels from a 37-track clip. The dagger uses source-backed sheath constraints, and vertex RGB updates with animated normals. Isolated legacy previews retain captured light parameters; absolute startup phase, other secondary controllers and general action selection remain incomplete. The optional `.idle` sidecar adds the 36 local transform channels of the alternative clip and the observed menu-only sequence.
 
 From `engine/`, with the previously prepared local `.ojscene` and `.actor` sidecar:
