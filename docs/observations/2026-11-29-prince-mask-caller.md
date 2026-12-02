@@ -47,3 +47,4 @@ The runtime stack and static call sequence agree on target, arguments and return
 Private evidence: `reports/prince-mask-caller-20261129/`, including the watchpoint capture, probe, launcher, hashes and `validated-callsite.asm`. The exploratory disassembly before `0059DAA6` began at an unverified boundary and must not be used; a function created at return address `0059DABB` is only a partial tail, not a verified function entry.
 
 Related: [first mask write](2026-11-29-prince-mask-first-write.md), [resource loading](2026-11-29-prince-mask-loader.md), [measured rejection predicate](2026-11-28-prince-contact-exit-conditions.md). No runtime code changed.
+Follow-up: [containing setup body and property-table investigation](2026-11-29-prince-property-context.md).
