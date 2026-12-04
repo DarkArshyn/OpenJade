@@ -4,6 +4,7 @@ use std::io;
 mod lighting;
 pub use lighting::{generated_direction, GeneratedLight};
 mod sheath;
+mod step;
 mod tsot_idle;
 pub type RenderVertex = (usize, [f32; 3], Option<[f32; 3]>);
 type Matrix = [[f32; 4]; 4];
@@ -26,6 +27,7 @@ struct LightOrigins {
     slots: Vec<usize>,
 }
 pub struct Actor {
+    step: Option<step::Step>,
     idle: Option<tsot_idle::Idle>,
     light_origins: Option<LightOrigins>,
     placement: Option<(usize, Matrix)>,
@@ -255,6 +257,7 @@ impl Actor {
             return Err(invalid("Trailing actor bytes"));
         }
         Ok(Self {
+            step: None,
             idle: None,
             light_origins: None,
             placement: None,
@@ -330,9 +333,17 @@ impl Actor {
         Ok(())
     }
     fn base_world(&self, seconds: f64) -> Vec<Matrix> {
+        self.base_world_inner(seconds, false)
+    }
+    fn base_world_inner(&self, seconds: f64, terminal: bool) -> Vec<Matrix> {
         // Repeating this selected clip is a diagnostic policy, not a recovered action state machine.
         let tick = if seconds.is_finite() && (0. ..=86400.).contains(&seconds) {
-            (seconds * f64::from(self.rate)).rem_euclid(f64::from(self.duration)) as f32
+            let tick = seconds * f64::from(self.rate);
+            if terminal {
+                tick.min(f64::from(self.duration)) as f32
+            } else {
+                tick.rem_euclid(f64::from(self.duration)) as f32
+            }
         } else {
             0.
         };
@@ -368,6 +379,11 @@ impl Actor {
         world
     }
     fn evaluated_world(&self, seconds: f64) -> Vec<Matrix> {
+        if let Some(step) = &self.step {
+            if let Some(seconds) = step.seconds.get() {
+                return step.pose(seconds);
+            }
+        }
         let mut world = self.base_world(seconds);
         if let Some(c) = &self.sheath {
             // Only the body clip wraps. Preserve controller history across its boundary.

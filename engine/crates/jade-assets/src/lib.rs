@@ -115,6 +115,28 @@ impl Scene {
                 if let Some(data) = placement {
                     actor.load_placement(&data, scene.vertices.len() / 9)?;
                 }
+                match std::fs::File::open(path.with_extension("step")) {
+                    Ok(file) => {
+                        let mut data = Vec::new();
+                        file.take(32 * 1024 * 1024 + 1).read_to_end(&mut data)?;
+                        actor.load_step(&data)?;
+                        eprintln!("Source movement preview: hold arrow keys after Camera02 (diagonals supported); Escape resets. Without walk/stop/rest sidecars, release pauses the finite start clip.");
+                    }
+                    Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+                    Err(e) => return Err(e),
+                }
+                if path.with_extension("walk").exists() {
+                    let mut clips = Vec::new();
+                    for ext in ["walk", "stop", "rest"] {
+                        let mut data = Vec::new();
+                        std::fs::File::open(path.with_extension(ext))?
+                            .take(32 * 1024 * 1024 + 1)
+                            .read_to_end(&mut data)?;
+                        clips.push(data);
+                    }
+                    actor.load_locomotion([&clips[0], &clips[1], &clips[2]])?;
+                    eprintln!("Continuous source clips enabled: start/walk/stop/rest. Descriptor cadence; native rate modulation, transition blending and collisions not reproduced.");
+                }
                 match std::fs::File::open(path.with_extension("idle")) {
                     Ok(file) => {
                         let mut data = Vec::new();

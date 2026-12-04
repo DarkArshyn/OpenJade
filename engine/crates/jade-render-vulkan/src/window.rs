@@ -328,6 +328,33 @@ impl Presenter {
     pub fn set_gamma(&mut self, value: Option<u8>) {
         self.gamma = value;
     }
+    pub fn has_prince_step(&self) -> bool {
+        self.scene
+            .as_ref()
+            .and_then(|s| s.actor.as_ref())
+            .is_some_and(|a| a.has_step())
+    }
+    pub fn prince_step(&self, direction: [f32; 2], enabled: bool, dt: f64, camera: [f32; 13]) {
+        if let Some(actor) = self.scene.as_ref().and_then(|s| s.actor.as_ref()) {
+            let right = [camera[3], camera[4]];
+            let forward = [camera[9], camera[10]];
+            let norm = |v: [f32; 2]| {
+                let n = v[0].hypot(v[1]);
+                if n > 1e-6 {
+                    v.map(|x| x / n)
+                } else {
+                    [0.; 2]
+                }
+            };
+            let right = norm(right);
+            let forward = norm(forward);
+            actor.advance_step_world(
+                std::array::from_fn(|i| right[i] * direction[0] + forward[i] * direction[1]),
+                enabled,
+                dt,
+            );
+        }
+    }
     pub fn prince_camera_state(&self, completed: bool) {
         if let Some(actor) = self.scene.as_ref().and_then(|s| s.actor.as_ref()) {
             let seconds = self

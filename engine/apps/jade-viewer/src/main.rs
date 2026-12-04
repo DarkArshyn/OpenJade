@@ -1,3 +1,4 @@
+mod direction_input;
 use jade_assets::native_ui::NativeMenu;
 use jade_assets::ui::{viewport, Menu};
 use jade_render_vulkan::window::{validation_errors, Presenter};
@@ -16,6 +17,7 @@ use winit::{
 
 #[derive(Default)]
 struct App {
+    step_input: direction_input::DirectionInput,
     presenter: Option<Presenter>,
     validation: bool,
     smoke: bool,
@@ -121,6 +123,7 @@ impl ApplicationHandler for App {
                     menu.unfocus();
                     p.window.set_cursor_visible(true);
                 }
+                self.step_input.clear();
                 self.pointer = None;
                 if let Some(menu) = &mut self.menu {
                     menu.pressed = None;
@@ -158,6 +161,19 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::ModifiersChanged(modifiers) => self.modifiers = modifiers.state(),
+            WindowEvent::KeyboardInput { ref event, .. }
+                if direction_input::DirectionInput::accepts(&event.logical_key)
+                    && p.has_prince_step()
+                    && (self
+                        .native_menu
+                        .as_ref()
+                        .and_then(|m| m.time)
+                        .or_else(|| self.menu.as_ref().and_then(|m| m.time)))
+                    .is_some_and(|t| t >= 9.) =>
+            {
+                self.step_input
+                    .set(&event.logical_key, event.state == ElementState::Pressed);
+            }
             WindowEvent::KeyboardInput { event, .. }
                 if event.state == ElementState::Pressed && !event.repeat =>
             {
@@ -297,6 +313,11 @@ impl ApplicationHandler for App {
                     } else {
                         menu.tick(elapsed);
                     }
+                    if self.smoke && p.has_prince_step() && (60..65).contains(&self.frames) {
+                        if let Some(time) = &mut menu.time {
+                            *time = 9.;
+                        }
+                    }
                     p.prince_camera_state(menu.time.is_some_and(|t| t >= 9.));
                     p.menu_frame(menu.camera(), menu.vertex());
                 }
@@ -406,10 +427,38 @@ impl ApplicationHandler for App {
                     let size = p.window.inner_size();
                     menu.pixel_scale = viewport(size.width, size.height)[2] / 800.;
                     menu.render();
+                    if self.smoke && p.has_prince_step() && (60..65).contains(&self.frames) {
+                        if let Some(time) = &mut menu.time {
+                            *time = 9.;
+                        }
+                    }
                     p.prince_camera_state(menu.time.is_some_and(|t| t >= 9.));
                     p.menu_frame(menu.camera(), None);
                     p.native_ui(&menu.vertices, &menu.opacities);
                 }
+                let step_enabled = self
+                    .native_menu
+                    .as_ref()
+                    .and_then(|m| m.time)
+                    .or_else(|| self.menu.as_ref().and_then(|m| m.time))
+                    .is_some_and(|t| t >= 9.);
+                if !step_enabled {
+                    self.step_input.clear();
+                }
+                p.prince_step(
+                    if self.smoke && (60..65).contains(&self.frames) {
+                        [1., 1.]
+                    } else {
+                        self.step_input.axis()
+                    },
+                    step_enabled,
+                    if self.smoke { 0.5 } else { f64::from(elapsed) },
+                    self.native_menu
+                        .as_ref()
+                        .map(|m| m.camera())
+                        .or_else(|| self.menu.as_ref().map(|m| m.camera()))
+                        .unwrap_or([0.; 13]),
+                );
                 match p.draw() {
                     Ok(true) => self.frames += 1,
                     Ok(false) => {}

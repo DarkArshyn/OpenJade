@@ -50,7 +50,7 @@ Camera02 transition toward the balcony, where the camera stops.
 - Transparent scene effects are re-sorted as the camera moves.
 - Escape returns to the main menu.
 
-There is no controllable Prince, cutscene playback or level loading.
+An optional prototype supports keyboard movement of the Prince with start, walking, stop and rest animations. Native movement fidelity and collisions remain unfinished; cutscene playback and level loading are not implemented.
 
 The scenery includes 50 decoded objects, textures, depth testing, three fog panels
 and multi-pass light-fixture materials:
@@ -111,7 +111,7 @@ See the [native prototype workflow](README-dev.md#native-menu-workflow) and the 
 | Scene rendering | Reconstructed 3D environment with textures, materials, fog, transparency and selected postprocessing effects | Original lighting and overall visual fidelity remain incomplete |
 | Animation and effects | Animated vegetation, curtains, birds, rain, particles, flames and other menu effects | Timing, activation and some visual behaviors remain under investigation |
 | Camera02 | Reconstructed nine-second camera transition triggered by Start New Game | No gameplay, cutscene or level loading follows |
-| Prince preview | Original-resource skeletal animation, equipment and animated-normal lighting; prepared balcony integration | Experimental: native timing, general scene lighting, remaining secondary controllers and gameplay are incomplete |
+| Prince preview | Original-resource skeletal animation, equipment and animated-normal lighting; prepared balcony integration and an optional keyboard-controlled movement-clip preview | Experimental: native timing, general scene lighting, remaining secondary controllers and gameplay are incomplete |
 
 ### Testing and platform validation
 

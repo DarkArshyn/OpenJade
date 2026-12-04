@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Native engine guide](engine/README.md) · [Research observations](docs/observations/)
 
-**Documentation snapshot: 2026-11-29**
+**Documentation snapshot: 2026-12-04**
 
 This document describes the current development workflows and points to dated evidence. It's not a compatibility guarantee. Original game inputs remain read-only.
 
@@ -432,6 +432,20 @@ Research lineage and reproducible fixture requirements:
 - [Source-skeleton animation diagnostic](docs/observations/2026-11-14-prince-skeletal-animation.md)
 - [Lighting contribution measurements](docs/observations/2026-11-11-menu-light-contributions.md)
 - [Ambient cache and shaders](docs/observations/2026-11-13-ambient-cache-shaders.md)
+
+
+### Optional keyboard-controlled source step
+
+A separate prepared package now combines original start, walking, stop and rest clips. After Start New Game and Camera02, hold **Up/Down/Left/Right**, combine arrows for diagonals, release to play the stop clip and return to rest, or press **Escape** to return/reset. Opposite keys cancel; diagonals do not increase speed. Walking accumulates root displacement across clip loops instead of freezing after the start clip.
+
+```powershell
+cargo run -p jade-viewer -- --scene ../reports/menu-prince-walk-20261204/menu.ojscene --menu ../reports/menu-fixtures-20261110/ui/menu.ojui --color-pipeline legacy-unorm --validation
+```
+
+This requires the local prepared package. `src/export_prince_step.py <scene.actor> <output> --sources <decoded bundles> --action <id>` exports the original transform tracks: action 16 to `.step`, 4 to `.walk`, 17 to `.stop`, and 1 to `.rest`. The walk/stop/rest set is loaded together. Packages containing only `.step` retain the finite diagnostic; packages without it retain the earlier idle-only behavior.
+
+**Scope:** source-derived animation playback with a prototype input policy, not the complete native locomotion controller. Cadences come from action descriptors; native rate modulation and transition blending remain unimplemented. The walk clip's final instruction track is retained in the private export manifest but is not executed. Steering orients forward locomotion toward the command; distinct turn/back/strafe selection, collision response and mouse control remain unimplemented. Equipment uses source transforms while these clips play. The character can leave the balcony because collision response is absent. See [continuous clip validation and source references](docs/observations/2026-12-04-prince-source-step.md#continuous-source-clips-follow-up-2026-12-04).
+
 
 ## Research tool setup
 

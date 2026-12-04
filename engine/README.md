@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Developer guide](../README-dev.md) · [Research observations](../docs/observations/)
 
-**Documentation snapshot: 2026-11-29**
+**Documentation snapshot: 2026-12-04**
 
 The `engine/` directory contains OpenJade's experimental native engine implementation, developed in **Rust** with **Vulkan** rendering through `ash`.
 
@@ -462,7 +462,7 @@ The current diagnostic evaluates 62 body bones and 35 transform channels from an
 
 The source-backed dagger controller and animated-normal lighting also run in a prepared balcony scene. Lighting parameters retain capture provenance. Native startup/loop timing, other secondary controllers, complete equipment behavior, general scene-light loading and gameplay remain incomplete.
 
-This remains a diagnostic integration, not a playable Prince implementation.
+This remains a diagnostic integration, not a complete playable Prince implementation. The optional source movement package supports four arrows and diagonals, distinct start/walk/stop/rest clips, accumulated walking loops and reset on return. Descriptor cadences are used; native rate modulation, transition blending, turn-clip selection and collision response remain unimplemented. See the [keyboard-controlled source movement workflow](../README-dev.md#optional-keyboard-controlled-source-step).
 
 #### Prince of Persia: Warrior Within (2004)
 
@@ -525,6 +525,7 @@ Examples include:
 - `.actor`, `.sheath` and `.actorlight` for Prince animation, constrained equipment and animated-normal lighting.
 - `.placement` for a bounded actor vertex range and rigid scene placement.
 - `.idle` for optional source-backed Prince idle sequencing and the additional animation clip.
+- `.step` for the optional action-16 start clip; `.walk`, `.stop` and `.rest` together enable continuous source-clip playback. This does not implement the complete native locomotion controller.
 
 See [actor sidecar formats](../docs/formats/actor-diagnostic-sidecars.md).
 
